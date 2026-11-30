@@ -1,0 +1,45 @@
+/* Variables globales del sistema: cambia aquí y se actualiza todo */
+:root {
+  /* Colores de marca */
+    --app-color-primary: #14532d;
+    --app-color-primary-hover: #0f4023;
+    --app-color-accent: #16a34a;
+    --app-color-primary-soft: #dcfce7;
+
+    /* Fondos */
+    --app-bg-body: #f8fafc;
+    --app-bg-surface: #ffffff;
+    --app-bg-sidebar: var(--app-color-primary);
+
+    /* Texto */
+    --app-text-main: #1f2937;
+    --app-text-muted: #6b7280;
+    --app-text-on-primary: #ffffff;
+
+    /* Bordes */
+    --app-border-color: #e5e7eb;
+    --app-radius-sm: 6px;
+    --app-radius-md: 10px;
+    --app-radius-lg: 16px;
+
+    /* Estados */
+    --app-color-success: #16a34a;
+    --app-color-info: #1d4ed8;
+    --app-color-warning: #b45309;
+    --app-color-danger: #b91c1c;
+
+    /* Tipografía */
+    --app-font-family: "Inter", "Segoe UI", Roboto, sans-serif;
+    --app-font-size-base: 0.95rem;
+    --app-font-weight-title: 700;
+
+    /* Sombras y medidas del layout */
+    --app-shadow-card: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --app-sidebar-width: 260px;
+    --app-login-panel-width: 35%;
+
+    /* Tonos del login */
+    --app-text-on-primary-muted: #bcd4c4;
+    --app-color-primary-tint: #eaf3ed;
+    --app-text-placeholder: #9ca3af;
+}

@@ -1,0 +1,216 @@
+/* Estructura: panel verde a la izquierda y formulario a la derecha. */
+    .login-layout {
+    display: flex;
+    min-height: 100vh;
+    background: var(--app-bg-surface);
+    }
+
+
+    /* Panel decorativo con líneas diagonales muy tenues. */
+    .login-panel {
+    position: relative;
+    overflow: hidden;
+    width: var(--app-login-panel-width);
+    min-width: 300px;
+    display: flex;
+    flex-direction: column;
+    padding: 48px;
+    background-color: var(--app-bg-sidebar);
+    background-image:
+        linear-gradient(135deg, transparent 49.85%, rgba(255, 255, 255, 0.06) 50%, transparent 50.15%),
+        linear-gradient(55deg, transparent 49.85%, rgba(255, 255, 255, 0.05) 50%, transparent 50.15%);
+    background-size: 100% 100%, 70% 70%;
+    background-position: 0 0, 100% 100%;
+    background-repeat: no-repeat;
+    color: var(--app-text-on-primary);
+    }
+
+    /* Bloque central: título, texto e ilustración. */
+    .login-panel-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    }
+
+
+    .login-panel-title {
+    max-width: 380px;
+    margin-bottom: 1.25rem;
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.15;
+    }
+
+
+    .login-panel-text {
+    max-width: 340px;
+    margin: 0;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--app-text-on-primary-muted);
+    }
+
+
+    /* Ilustración clara debajo del texto. */
+    .login-panel-art {
+    width: 150px;
+    margin-top: 3.5rem;
+    stroke: rgba(255, 255, 255, 0.55);
+    }
+
+
+    .login-panel-art .art-badge {
+    fill: rgba(255, 255, 255, 0.12);
+    stroke: none;
+    }
+
+
+    /* Área blanca: centra el formulario. */
+    .login-form-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 24px;
+    }
+
+
+    .login-form {
+    width: 100%;
+    max-width: 440px;
+    }
+
+
+    /* Ícono del candado sobre el título. */
+    .login-lock {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 2rem;
+    border-radius: var(--app-radius-lg);
+    background: var(--app-color-primary-tint);
+    color: var(--app-color-primary);
+    }
+
+
+    .login-title {
+    margin-bottom: 0.75rem;
+    font-size: 2.4rem;
+    font-weight: var(--app-font-weight-title);
+    color: var(--app-text-main);
+    }
+
+
+    .login-subtitle {
+    margin-bottom: 2.5rem;
+    font-size: 1.1rem;
+    color: var(--app-text-muted);
+    }
+
+
+    /* Campos blancos con borde fino, como en el diseño. */
+    .login-form .form-label {
+    font-size: 0.95rem;
+    color: var(--app-text-muted);
+    }
+
+
+    .login-form .form-control {
+    background-color: var(--app-bg-surface);
+    border-color: var(--app-border-color);
+    border-radius: var(--app-radius-md);
+    padding: 1rem 1.1rem;
+    font-size: 1rem;
+    }
+
+
+    .login-form .form-control::placeholder {
+    color: var(--app-text-placeholder);
+    }
+
+
+    /* Evita que el autocompletado cambie el fondo de los campos. */
+    .login-form .form-control:-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 1000px var(--app-bg-surface) inset;
+    -webkit-text-fill-color: var(--app-text-main);
+    }
+
+
+    /* Botón: texto a la izquierda y flecha a la derecha. */
+    .login-submit {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: var(--app-radius-md);
+    }
+
+
+    /* Textos secundarios debajo del formulario. */
+    .login-help {
+    margin: 1.75rem 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--app-text-muted);
+    }
+
+
+    .login-footer {
+    margin-top: 3rem;
+    font-size: 0.8rem;
+    color: var(--app-text-muted);
+    }
+
+
+    /* El nombre móvil está oculto en escritorio. */
+    .login-brand-mobile {
+    display: none;
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: var(--app-font-weight-title);
+    color: var(--app-color-primary);
+    }
+
+    /* Mensaje de error en línea: texto rojo discreto, sin caja. */
+    .login-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--app-color-danger);
+    }
+
+    .login-error svg {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    }
+
+    /* Borde rojo suave en los campos cuando hay error. */
+    .login-form .form-control.has-error {
+    border-color: var(--app-color-danger);
+    }
+
+    .login-form .form-control.has-error:focus {
+    box-shadow: 0 0 0 0.2rem rgba(185, 28, 28, 0.15);
+    }
+
+
+    /* Móvil y tablet pequeña: se oculta el panel verde. */
+    @media (max-width: 768px) {
+    .login-panel {
+        display: none;
+    }
+
+
+    .login-brand-mobile {
+        display: block;
+    }
+}

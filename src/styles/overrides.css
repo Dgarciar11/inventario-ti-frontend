@@ -1,0 +1,36 @@
+/* Conecta las variables de Bootstrap con las variables propias */
+:root {
+    --bs-body-font-family: var(--app-font-family);
+    --bs-body-font-size: var(--app-font-size-base);
+    --bs-body-color: var(--app-text-main);
+    --bs-body-bg: var(--app-bg-body);
+    --bs-border-color: var(--app-border-color);
+    --bs-border-radius: var(--app-radius-md);
+    --bs-primary: var(--app-color-primary);
+    }
+
+    /* Botón primario: Bootstrap usa variables locales, hay que sobrescribirlas */
+    .btn-primary {
+    --bs-btn-bg: var(--app-color-primary);
+    --bs-btn-border-color: var(--app-color-primary);
+    --bs-btn-hover-bg: var(--app-color-primary-hover);
+    --bs-btn-hover-border-color: var(--app-color-primary-hover);
+    --bs-btn-active-bg: var(--app-color-primary-hover);
+    --bs-btn-active-border-color: var(--app-color-primary-hover);
+    --bs-btn-disabled-bg: var(--app-color-primary);
+    --bs-btn-disabled-border-color: var(--app-color-primary);
+    }
+
+    /* Tarjetas con el estilo del sistema */
+    .card {
+    --bs-card-bg: var(--app-bg-surface);
+    --bs-card-border-color: var(--app-border-color);
+    --bs-card-border-radius: var(--app-radius-lg);
+    box-shadow: var(--app-shadow-card);
+    }
+
+    /* Foco de campos con el color de marca */
+    .form-control:focus {
+    border-color: var(--app-color-primary);
+    box-shadow: 0 0 0 0.2rem rgba(20, 83, 45, 0.15);
+}
