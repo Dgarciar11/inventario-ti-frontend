@@ -1,10 +1,17 @@
 import { useEffect, useState } from 'react'
 import EquipmentTable from './components/EquipmentTable'
 import LoginForm from './components/LoginForm'
+import UsersAdminPanel from './components/admin/UsersAdminPanel'
+import AppLayout from './components/layout/AppLayout'
 import {
   getCurrentUser,
   logout,
 } from './services/authService'
+
+const VIEW_TITLES = {
+  equipos: 'Equipos',
+  usuarios: 'Usuarios',
+}
 
 function App() {
   const [user, setUser] = useState(null)
@@ -12,6 +19,7 @@ function App() {
   const [sessionError, setSessionError] = useState('')
   const [loggingOut, setLoggingOut] = useState(false)
   const [logoutError, setLogoutError] = useState('')
+  const [activeView, setActiveView] = useState('equipos')
 
   // Consultamos la sesión al abrir o actualizar la aplicación.
   useEffect(() => {
@@ -50,6 +58,12 @@ function App() {
     }
   }, [])
 
+  // Al iniciar sesión siempre empezamos en la pantalla de equipos.
+  function handleLogin(loggedUser) {
+    setActiveView('equipos')
+    setUser(loggedUser)
+  }
+
   // Cerramos la sesión antes de quitar al usuario de la pantalla.
   async function handleLogout() {
     if (loggingOut) return
@@ -60,18 +74,18 @@ function App() {
     try {
       await logout()
       setUser(null)
+      setActiveView('equipos')
     } catch (error) {
       if (error.response?.status === 401) {
         // La sesión ya no estaba autenticada.
         setUser(null)
+        setActiveView('equipos')
       } else if (error.response?.status === 419) {
         setLogoutError(
           'La protección de la sesión venció. Recarga la página e intenta cerrar sesión nuevamente.',
         )
       } else {
-        setLogoutError(
-          'No fue posible cerrar sesión. Intenta de nuevo.',
-        )
+        setLogoutError('No fue posible cerrar sesión. Intenta de nuevo.')
       }
     } finally {
       setLoggingOut(false)
@@ -110,43 +124,35 @@ function App() {
 
   // Sin usuario autenticado, mostramos el login.
   if (!user) {
-    return <LoginForm onLogin={setUser} />
+    return <LoginForm onLogin={handleLogin} />
   }
 
-  // Con sesión activa, mostramos el inventario.
+  // Solo los administradores ven la sección de usuarios.
+  const isAdmin = user.rol === 'admin'
+  const currentView = isAdmin ? activeView : 'equipos'
+
+  // Con sesión activa, mostramos el layout con sidebar y barra superior.
   return (
-    <main className="container py-5">
-      <header className="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
-        <div>
-          <span className="badge text-bg-primary mb-2">
-            Inventario de TI
-          </span>
-
-          <h1 className="h3 mb-1">Equipos</h1>
-
-          <p className="text-secondary mb-0">
-            Bienvenido, {user.name}.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          className="btn btn-outline-danger"
-          onClick={handleLogout}
-          disabled={loggingOut}
-        >
-          {loggingOut ? 'Cerrando sesión...' : 'Cerrar sesión'}
-        </button>
-      </header>
-
+    <AppLayout
+      user={user}
+      activeView={currentView}
+      onNavigate={setActiveView}
+      onLogout={handleLogout}
+      loggingOut={loggingOut}
+      breadcrumb={VIEW_TITLES[currentView]}
+    >
       {logoutError && (
         <div className="alert alert-danger" role="alert">
           {logoutError}
         </div>
       )}
 
-      <EquipmentTable />
-    </main>
+      {currentView === 'usuarios' ? (
+        <UsersAdminPanel currentUser={user} />
+      ) : (
+        <EquipmentTable />
+      )}
+    </AppLayout>
   )
 }
 

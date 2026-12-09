@@ -5,6 +5,7 @@
     --app-color-primary-hover: #0f4023;
     --app-color-accent: #16a34a;
     --app-color-primary-soft: #dcfce7;
+    --app-color-accent-light: #86efac;
 
     /* Fondos */
     --app-bg-body: #f8fafc;
@@ -42,4 +43,81 @@
     --app-text-on-primary-muted: #bcd4c4;
     --app-color-primary-tint: #eaf3ed;
     --app-text-placeholder: #9ca3af;
+
+    /* Panel de administración: tabla y barra de herramientas */
+    .bootstrap-table .fixed-table-toolbar {
+      margin-bottom: 1rem;
+    }
+
+    .bootstrap-table .fixed-table-toolbar .btn {
+      border-radius: var(--app-radius-sm);
+      font-weight: 600;
+    }
+
+    .bootstrap-table .table {
+      margin-bottom: 0;
+    }
+
+    .bootstrap-table .table thead th {
+      background-color: var(--app-color-primary-tint);
+      color: var(--app-text-main);
+      border-bottom: 1px solid var(--app-border-color);
+      font-weight: var(--app-font-weight-title);
+    }
+
+    .bootstrap-table .table td {
+      vertical-align: middle;
+      color: var(--app-text-main);
+    }
+
+    .bootstrap-table .table tbody tr:hover > td {
+      background-color: var(--app-color-primary-soft);
+    }
+
+    /* Botones principales */
+    .btn-primary {
+      background-color: var(--app-color-primary);
+      border-color: var(--app-color-primary);
+      color: var(--app-text-on-primary);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: var(--app-color-primary-hover);
+      border-color: var(--app-color-primary-hover);
+      color: var(--app-text-on-primary);
+    }
+
+    .btn-outline-secondary {
+      color: var(--app-text-main);
+      border-color: var(--app-border-color);
+    }
+
+    .btn-outline-secondary:hover,
+    .btn-outline-secondary:focus {
+      background-color: var(--app-color-primary-tint);
+      border-color: var(--app-color-primary);
+      color: var(--app-color-primary);
+    }
+
+    /* Tarjetas y modales */
+    .card {
+      border: 1px solid var(--app-border-color);
+      border-radius: var(--app-radius-md);
+      box-shadow: var(--app-shadow-card);
+    }
+
+    .modal-content {
+      border: 1px solid var(--app-border-color);
+      border-radius: var(--app-radius-md);
+      box-shadow: var(--app-shadow-card);
+    }
+
+    .modal-header {
+      border-bottom: 1px solid var(--app-border-color);
+    }
+
+    .modal-footer {
+      border-top: 1px solid var(--app-border-color);
+    }
 }

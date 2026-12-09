@@ -10,6 +10,8 @@ import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 
 // Tema propio: variables globales y ajustes sobre Bootstrap.
 import './styles/theme.css'
+import './styles/theme.css'
+import './styles/layout.css'
 import './styles/overrides.css'
 
 

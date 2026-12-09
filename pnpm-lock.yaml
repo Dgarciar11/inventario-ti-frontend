@@ -17,6 +17,9 @@ importers:
       bootstrap:
         specifier: ^5.3.9
         version: 5.3.9(@popperjs/core@2.11.8)
+      bootstrap-icons:
+        specifier: ^1.13.2
+        version: 1.13.2
       bootstrap-table:
         specifier: ^1.28.0
         version: 1.28.0(jquery@4.0.0)
@@ -416,6 +419,9 @@ packages:
     resolution: {integrity: sha512-rMgy5YW7x28SMfXHLlVZDBqlWzYZ0x2rVR/6FWrNBF0chjigARK1H6nM0hKA1Um3kPOlkQFVtjJs00d2N1ezuw==}
     engines: {node: '>=6.0.0'}
     hasBin: true
+
+  bootstrap-icons@1.13.2:
+    resolution: {integrity: sha512-fAU1Ly3dH7hwRg+CB8EZ0Vl0fF80zgXHeUVJyfUOKzoURr+TbwISbCW5tKUoQLERaWYG2emTCybcPbD96hdD1A==}
 
   bootstrap-table@1.28.0:
     resolution: {integrity: sha512-VAVMoXtDEjjJArDtSFW/jpUTCTURUYE9TNHzTYsztTGAbyyP/XIycL7B0tOjwY9Z9nURrpqsJU1yscAbt95C7g==}
@@ -1335,6 +1341,8 @@ snapshots:
   balanced-match@4.0.4: {}
 
   baseline-browser-mapping@2.11.38: {}
+
+  bootstrap-icons@1.13.2: {}
 
   bootstrap-table@1.28.0(jquery@4.0.0):
     dependencies:
