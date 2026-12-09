@@ -3,10 +3,8 @@ import EquipmentTable from './components/EquipmentTable'
 import LoginForm from './components/LoginForm'
 import UsersAdminPanel from './components/admin/UsersAdminPanel'
 import AppLayout from './components/layout/AppLayout'
-import {
-  getCurrentUser,
-  logout,
-} from './services/authService'
+import { getCurrentUser, logout } from './services/authService'
+import { ClientProvider } from './context/ClientContext'
 
 const VIEW_TITLES = {
   equipos: 'Equipos',
@@ -133,26 +131,28 @@ function App() {
 
   // Con sesión activa, mostramos el layout con sidebar y barra superior.
   return (
-    <AppLayout
-      user={user}
-      activeView={currentView}
-      onNavigate={setActiveView}
-      onLogout={handleLogout}
-      loggingOut={loggingOut}
-      breadcrumb={VIEW_TITLES[currentView]}
-    >
-      {logoutError && (
-        <div className="alert alert-danger" role="alert">
-          {logoutError}
-        </div>
-      )}
+    <ClientProvider currentUser={user}>
+        <AppLayout
+            user={user}
+            activeView={currentView}
+            onNavigate={setActiveView}
+            onLogout={handleLogout}
+            loggingOut={loggingOut}
+            breadcrumb={VIEW_TITLES[currentView]}
+        >
+            {logoutError && (
+                <div className="alert alert-danger" role="alert">
+                    {logoutError}
+                </div>
+            )}
 
-      {currentView === 'usuarios' ? (
-        <UsersAdminPanel currentUser={user} />
-      ) : (
-        <EquipmentTable />
-      )}
-    </AppLayout>
+            {currentView === 'usuarios' ? (
+                <UsersAdminPanel currentUser={user} />
+            ) : (
+                <EquipmentTable />
+            )}
+        </AppLayout>
+    </ClientProvider>
   )
 }
 
