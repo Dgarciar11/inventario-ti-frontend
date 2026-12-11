@@ -8,6 +8,7 @@
 }
 
 .app-main {
+    /* Permite que el contenido principal ocupe el espacio restante. */
     flex: 1;
     min-width: 0;
     display: flex;
@@ -15,6 +16,7 @@
 }
 
 .app-content {
+    /* Separa el contenido de los bordes del área principal. */
     padding: 2rem;
 }
 
@@ -34,6 +36,7 @@
 }
 
 /* Marca */
+/* Organiza logo y nombre de la barra lateral. */
 .app-sidebar__brand {
     display: flex;
     align-items: center;
@@ -41,6 +44,7 @@
     padding: 0 .5rem 1.75rem;
 }
 
+/* Centra el icono dentro de su contenedor. */
 .app-sidebar__logo {
     display: grid;
     place-items: center;
@@ -50,6 +54,7 @@
     color: var(--app-text-on-primary);
 }
 
+/* Define el nombre visible del producto. */
 .app-sidebar__name {
     display: block;
     font-size: 1.6rem;
@@ -58,10 +63,12 @@
     letter-spacing: -0.01em;
 }
 
+/* Resalta el nombre de la tecnología. */
 .app-sidebar__accent {
     color: var(--app-color-accent-light);
 }
 
+/* Estiliza el subtítulo de la marca. */
 .app-sidebar__brand small {
     display: block;
     margin-top: .35rem;
@@ -71,6 +78,7 @@
 }
 
 /* Navegación */
+/* Agrupa enlaces de una misma sección. */
 .app-nav {
     display: flex;
     flex-direction: column;
@@ -78,6 +86,7 @@
     margin-bottom: 1.75rem;
 }
 
+/* Presenta el título de cada sección. */
 .app-nav__title {
     color: var(--app-text-on-primary-muted);
     font-size: .7rem;
@@ -87,6 +96,7 @@
     margin-bottom: .6rem;
 }
 
+/* Establece la forma común de los enlaces. */
 .app-nav__link {
     position: relative;
     display: flex;
@@ -105,27 +115,32 @@
     transition: background-color .15s ease, color .15s ease;
 }
 
+/* Dimensiona los iconos de navegación. */
 .app-nav__link i {
     font-size: 1.25rem;
     line-height: 1;
 }
 
+/* Destaca enlaces al pasar el cursor. */
 .app-nav__link:hover {
     background: rgba(255, 255, 255, .08);
     color: var(--app-text-on-primary);
 }
 
+/* Define el foco visible por teclado. */
 .app-nav__link:focus-visible {
     outline: 2px solid var(--app-color-accent-light);
     outline-offset: 2px;
 }
 
+/* Señala la vista activa del menú. */
 .app-nav__link.is-active {
     background: rgba(255, 255, 255, .12);
     color: var(--app-text-on-primary);
     font-weight: 600;
 }
 
+/* Dibuja la barra lateral en la opción activa. */
 .app-nav__link.is-active::before {
     content: '';
     position: absolute;
@@ -137,11 +152,13 @@
     background: var(--app-color-accent-light);
 }
 
+/* Atenúa enlaces que aún no están disponibles. */
 .app-nav__link.is-disabled {
     opacity: .5;
     cursor: not-allowed;
 }
 
+/* Evita resaltar enlaces deshabilitados. */
 .app-nav__link.is-disabled:hover {
     background: transparent;
     color: rgba(255, 255, 255, .8);
@@ -150,6 +167,7 @@
 /* ==========================================================
     Barra superior
    ========================================================== */
+/* Distribuye los elementos de la barra superior. */
 .app-topbar {
     display: flex;
     justify-content: space-between;
@@ -159,6 +177,7 @@
     border-bottom: 1px solid var(--app-border-color);
 }
 
+/* Organiza el texto de navegación actual. */
 .app-breadcrumb {
     display: flex;
     align-items: center;
@@ -167,11 +186,13 @@
     font-size: .9rem;
 }
 
+/* Destaca la sección activa del breadcrumb. */
 .app-breadcrumb strong {
     color: var(--app-text-main);
     font-weight: 600;
 }
 
+/* Agrupa información de inicio y cierre de sesión. */
 .app-user {
     display: flex;
     align-items: center;
@@ -181,6 +202,7 @@
     text-align: left;
 }
 
+/* Dibuja el avatar circular del usuario. */
 .app-user__avatar {
     width: 40px;
     height: 40px;
@@ -192,12 +214,14 @@
     font-weight: 700;
 }
 
+/* Ordena nombre y rol del usuario. */
 .app-user__info {
     display: flex;
     flex-direction: column;
     line-height: 1.2;
 }
 
+/* Atenúa el texto del rol del usuario. */
 .app-user__info small {
     color: var(--app-text-muted);
 }
@@ -205,6 +229,7 @@
 /* ==========================================================
     Encabezado de página y tarjetas
    ========================================================== */
+/* Separa el encabezado de página de su contenido. */
 .page-header {
     display: flex;
     justify-content: space-between;
@@ -213,6 +238,7 @@
     gap: 1rem;
 }
 
+/* Estiliza la etiqueta superior de la página. */
 .page-eyebrow {
     font-size: .7rem;
     letter-spacing: .15em;
@@ -221,6 +247,7 @@
     font-weight: 600;
 }
 
+/* Define el título principal de cada página. */
 .page-title {
     font-size: 2rem;
     font-weight: var(--app-font-weight-title);
@@ -228,11 +255,13 @@
     color: var(--app-text-main);
 }
 
+/* Presenta la descripción bajo el título. */
 .page-subtitle {
     color: var(--app-text-muted);
     margin: 0;
 }
 
+/* Aplica el contenedor visual de una tarjeta. */
 .app-card {
     background: var(--app-bg-surface);
     border: 1px solid var(--app-border-color);
@@ -243,26 +272,31 @@
 /* ==========================================================
     Tarjeta de roles y permisos
    ========================================================== */
+/* Define el título de la tarjeta de roles. */
 .roles-card__title {
     font-size: 1.05rem;
     font-weight: 600;
     margin: 0;
 }
 
+/* Estiliza el icono de roles y permisos. */
 .roles-card__icon {
     color: var(--app-text-placeholder);
     font-size: 1.25rem;
 }
 
+/* Separa visualmente cada rol disponible. */
 .roles-card__item {
     padding: 1rem 0;
     border-top: 1px solid var(--app-border-color);
 }
 
+/* Quita el borde superior del primer elemento. */
 .roles-card__item:first-of-type {
     border-top: 0;
 }
 
+/* Presenta el nombre y símbolo de cada rol. */
 .roles-card__name {
     font-size: 1rem;
     font-weight: 600;
@@ -272,6 +306,7 @@
     gap: .5rem;
 }
 
+/* Añade un indicador antes del nombre del rol. */
 .roles-card__name::before {
     content: '';
     width: 8px;
@@ -280,10 +315,12 @@
     background: var(--app-color-info);
 }
 
+/* Cambia el indicador para la cuenta administradora. */
 .roles-card__name.is-admin::before {
     background: var(--app-color-success);
 }
 
+/* Estiliza las etiquetas de permisos. */
 .roles-card__tag {
     font-size: .75rem;
     padding: .25rem .6rem;
@@ -296,6 +333,7 @@
 /* ==========================================================
    Responsive
    ========================================================== */
+/* Oculta el botón móvil en escritorio. */
 .app-menu-toggle {
     display: none;
     align-items: center;

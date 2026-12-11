@@ -11,7 +11,9 @@ const VIEW_TITLES = {
   usuarios: 'Usuarios',
 }
 
+// Coordina sesión, navegación y contenido principal.
 function App() {
+  // Guarda la sesión y el estado de la interfaz.
   const [user, setUser] = useState(null)
   const [checkingSession, setCheckingSession] = useState(true)
   const [sessionError, setSessionError] = useState('')

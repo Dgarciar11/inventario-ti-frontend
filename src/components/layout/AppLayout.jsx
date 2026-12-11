@@ -12,6 +12,7 @@ export default function AppLayout({
     children,
     }) {
 
+        // Guarda si el menú lateral está visible.
         const [sidebarOpen, setSidebarOpen] = useState(false)
 
         useEffect(() => {
@@ -22,14 +23,17 @@ export default function AppLayout({
             }
             
             document.addEventListener('keydown', handleKeyDown)
+            // Elimina el listener al cambiar o desmontar.
             return () => document.removeEventListener('keydown', handleKeyDown)
         },[sidebarOpen])
 
+        // Navega a una vista y cierra el menú lateral.
         function handleNavigate(view){
             onNavigate(view)
             setSidebarOpen(false)
         }
 
+        // Arma la estructura principal de la aplicación.
         return (
             <div className={`app-shell ${sidebarOpen ? 'is-sidebar-open' : ''}`}>
                 <Sidebar user={user} activeView={activeView} onNavigate={handleNavigate} onClose={() => setSidebarOpen(false)} />

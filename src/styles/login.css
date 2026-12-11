@@ -27,6 +27,7 @@
 
     /* Bloque central: título, texto e ilustración. */
     .login-panel-body {
+    /* Centra verticalmente el contenido del panel. */
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -35,6 +36,7 @@
 
 
     .login-panel-title {
+    /* Limita y destaca el nombre del sistema. */
     max-width: 380px;
     margin-bottom: 1.25rem;
     font-size: 2.6rem;
@@ -44,6 +46,7 @@
 
 
     .login-panel-text {
+    /* Define el texto descriptivo del panel. */
     max-width: 340px;
     margin: 0;
     font-size: 1.05rem;
@@ -53,6 +56,7 @@
 
 
     /* Ilustración clara debajo del texto. */
+    /* Limita el tamaño de la ilustración principal. */
     .login-panel-art {
     width: 150px;
     margin-top: 3.5rem;
@@ -61,12 +65,14 @@
 
 
     .login-panel-art .art-badge {
+    /* Aclara el sello dentro de la ilustración. */
     fill: rgba(255, 255, 255, 0.12);
     stroke: none;
     }
 
 
     /* Área blanca: centra el formulario. */
+    /* Organiza el área completa del formulario. */
     .login-form-area {
     flex: 1;
     display: flex;
@@ -78,12 +84,14 @@
 
 
     .login-form {
+    /* Limita el ancho del formulario visible. */
     width: 100%;
     max-width: 440px;
     }
 
 
     /* Ícono del candado sobre el título. */
+    /* Crea el contenedor cuadrado del candado. */
     .login-lock {
     display: flex;
     align-items: center;
@@ -98,6 +106,7 @@
 
 
     .login-title {
+    /* Define el tamaño y color del título principal. */
     margin-bottom: 0.75rem;
     font-size: 2.4rem;
     font-weight: var(--app-font-weight-title);
@@ -106,6 +115,7 @@
 
 
     .login-subtitle {
+    /* Separa el texto descriptivo del formulario. */
     margin-bottom: 2.5rem;
     font-size: 1.1rem;
     color: var(--app-text-muted);
@@ -113,6 +123,7 @@
 
 
     /* Campos blancos con borde fino, como en el diseño. */
+    /* Conserva el estilo del texto de los campos. */
     .login-form .form-label {
     font-size: 0.95rem;
     color: var(--app-text-muted);
@@ -120,6 +131,7 @@
 
 
     .login-form .form-control {
+    /* Ajusta borde, relleno y tamaño de los campos. */
     background-color: var(--app-bg-surface);
     border-color: var(--app-border-color);
     border-radius: var(--app-radius-md);

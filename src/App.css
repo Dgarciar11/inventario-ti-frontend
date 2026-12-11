@@ -1,3 +1,4 @@
+/* Contenedor compacto del contador con estados interactivos. */
 .counter {
   font-size: 16px;
   padding: 5px 10px;
@@ -17,6 +18,7 @@
   }
 }
 
+/* Agrupa las piezas visuales de la ilustración principal. */
 .hero {
   position: relative;
 
@@ -56,6 +58,7 @@
   }
 }
 
+/* Centra el contenido principal y ajusta su espaciado. */
 #center {
   display: flex;
   flex-direction: column;
@@ -70,6 +73,7 @@
   }
 }
 
+/* Distribuye los enlaces y acciones de siguientes pasos. */
 #next-steps {
   display: flex;
   border-top: 1px solid var(--border);
@@ -95,6 +99,7 @@
   }
 }
 
+/* Separa la sección de documentación del resto. */
 #docs {
   border-right: 1px solid var(--border);
 
@@ -104,6 +109,7 @@
   }
 }
 
+/* Organiza la lista de enlaces sociales. */
 #next-steps ul {
   list-style: none;
   padding: 0;
@@ -153,6 +159,7 @@
   }
 }
 
+/* Define el separador visual entre secciones. */
 #spacer {
   height: 88px;
   border-top: 1px solid var(--border);
@@ -161,6 +168,7 @@
   }
 }
 
+/* Dibujan las marcas pequeñas a los lados. */
 .ticks {
   position: relative;
   width: 100%;

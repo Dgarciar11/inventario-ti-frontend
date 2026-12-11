@@ -62,9 +62,11 @@ import * as adminUsers from '../../services/adminUserService'
 
     useEffect(() => {
         const container = containerRef.current
+        // Crea la tabla fuera del control directo de React.
         const $table = $('<table></table>').appendTo(container)
         tableRef.current = $table
 
+        // Busca un usuario dentro de los datos cargados.
         const findUser = (id) =>
         $table.bootstrapTable('getData').find((user) => user.id === id)
 

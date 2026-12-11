@@ -45,10 +45,12 @@
     --app-text-placeholder: #9ca3af;
 
     /* Panel de administración: tabla y barra de herramientas */
+    /* Ordena y da formato a la barra de Bootstrap Table. */
     .bootstrap-table .fixed-table-toolbar {
       margin-bottom: 1rem;
     }
 
+    /* Mantiene consistentes los botones de herramientas. */
     .bootstrap-table .fixed-table-toolbar .btn {
       border-radius: var(--app-radius-sm);
       font-weight: 600;
@@ -75,6 +77,7 @@
     }
 
     /* Botones principales */
+    /* Aplica el estilo de marca al botón principal. */
     .btn-primary {
       background-color: var(--app-color-primary);
       border-color: var(--app-color-primary);
@@ -101,6 +104,7 @@
     }
 
     /* Tarjetas y modales */
+    /* Añade bordes y sombras a tarjetas y ventanas modales. */
     .card {
       border: 1px solid var(--app-border-color);
       border-radius: var(--app-radius-md);
@@ -120,10 +124,13 @@
     .modal-footer {
       border-top: 1px solid var(--app-border-color);
     }
+
+    /* Evita que el usuario se comprima en la barra superior. */
     .app-topbar__user {
         flex-shrink: 0;
     }
 
+    /* Presenta el usuario como un bloque horizontal. */
     .app-user {
         display: flex;
         align-items: center;

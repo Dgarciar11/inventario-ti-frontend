@@ -1,6 +1,7 @@
 import axios from 'axios'
 
 // Cliente compartido para las peticiones al backend.
+// Configura el cliente HTTP compartido.
 const api = axios.create({
     baseURL: import.meta.env.VITE_API_URL,
 

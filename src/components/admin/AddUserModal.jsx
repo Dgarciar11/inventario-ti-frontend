@@ -7,6 +7,7 @@ import { createUser, searchDirectory } from '../../services/adminUserService'
 const MIN_CHARS = 3
 
 export default function AddUserModal({ show, onClose, onCreated }) {
+    // Guarda los datos del buscador y el usuario seleccionado.
     const [query, setQuery] = useState('')
     const [rol, setRol] = useState('consulta')
     const [results, setResults] = useState([])
@@ -60,6 +61,7 @@ export default function AddUserModal({ show, onClose, onCreated }) {
     }, [query, show])
 
     const addPerson = async (person) => {
+        // Registra qué usuario se está agregando.
         setSavingUsername(person.username)
         setError('')
 

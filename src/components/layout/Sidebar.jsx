@@ -1,3 +1,4 @@
+// Define los grupos y opciones del menú lateral.
 const SECTIONS = [
     {
         title: 'Principal',
@@ -19,10 +20,11 @@ const SECTIONS = [
     },
     ]
 
+    // Renderiza el menú según el usuario y la vista activa.
 export default function Sidebar({ user, activeView, onNavigate, onClose }) {
     return (
         <aside className="app-sidebar">
-
+            {/* Permite cerrar el menú lateral. */}
             <button
                 type="button"
                 className="app-sidebar__close"
@@ -44,10 +46,12 @@ export default function Sidebar({ user, activeView, onNavigate, onClose }) {
                 </div>
             </div>
 
+            {/* Filtra secciones administrativas y dibuja el menú. */}
             {SECTIONS.filter((s) => !s.adminOnly || user.rol === 'admin').map((section) => (
                 <nav key={section.title} className="app-nav">
                 <span className="app-nav__title">{section.title}</span>
 
+                {/* Crea botones activos o elementos próximos. */}
                 {section.items.map((item) =>
                     item.view ? (
                     <button
