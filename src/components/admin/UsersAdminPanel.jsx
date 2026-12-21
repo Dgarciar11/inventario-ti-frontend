@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from 'react'
 import Swal from 'sweetalert2'
 import $ from '../../lib/bootstrapTable'
 import AddUserModal from './AddUserModal'
+// Modal para elegir a qué clientes tiene acceso un usuario.
+import UserClientsModal from './UserClientsModal'
 import { ROLES } from '../../constants/roles'
 import { getErrorMessage } from '../../utils/errors'
 import * as adminUsers from '../../services/adminUserService'
 
-    // La tabla pide los usuarios directamente a esta URL.
-    const USERS_URL = `${import.meta.env.VITE_API_URL}/api/users`
+// La tabla pide los usuarios directamente a esta URL.
+const USERS_URL = `${import.meta.env.VITE_API_URL}/api/users`
 
-    const toast = (icon, title) =>
+// Aviso corto en la esquina superior derecha.
+const toast = (icon, title) =>
     Swal.fire({
         toast: true,
         position: 'top-end',
@@ -19,7 +22,8 @@ import * as adminUsers from '../../services/adminUserService'
         timer: 2500,
     })
 
-    const confirmAction = async (title, text, confirmButtonText) => {
+// Diálogo de confirmación; devuelve true si el usuario acepta.
+const confirmAction = async (title, text, confirmButtonText) => {
     const result = await Swal.fire({
         title,
         text,
@@ -30,10 +34,10 @@ import * as adminUsers from '../../services/adminUserService'
     })
 
     return result.isConfirmed
-    }
+}
 
-    // Los nombres vienen de LDAP: se escapan antes de armar HTML.
-    const escapeHtml = (value) =>
+// Los nombres vienen de LDAP: se escapan antes de armar HTML.
+const escapeHtml = (value) =>
     String(value ?? '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
@@ -41,15 +45,18 @@ import * as adminUsers from '../../services/adminUserService'
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;')
 
-    const formatDate = (value) =>
+// Fecha legible en formato colombiano; guion largo si no hay valor.
+const formatDate = (value) =>
     value ? new Date(value).toLocaleString('es-CO') : '—'
 
-    export default function UsersAdminPanel({ currentUser }) {
+export default function UsersAdminPanel({ currentUser }) {
     const containerRef = useRef(null)
     const tableRef = useRef(null)
     const currentUserRef = useRef(currentUser)
     const [error, setError] = useState('')
     const [showAdd, setShowAdd] = useState(false)
+    // Usuario cuyos clientes se están editando; null = modal cerrado.
+    const [clientsUser, setClientsUser] = useState(null)
 
     // Los formatters leen siempre el usuario actual más reciente.
     useEffect(() => {
@@ -99,13 +106,19 @@ import * as adminUsers from '../../services/adminUserService'
         }
         })
 
-        // Botones de activar, desactivar y eliminar.
+        // Botones de clientes, activar, desactivar y eliminar.
         $table.on('click', 'button[data-action]', async (event) => {
         const element = event.currentTarget
         const user = findUser(Number(element.dataset.id))
         if (!user) return
 
         const action = element.dataset.action
+
+        // Abre el modal de clientes con la fila seleccionada.
+        if (action === 'clients') {
+            setClientsUser(user)
+            return
+        }
 
         if (action === 'activate') {
             runAction(element, () => adminUsers.activateUser(user.id), 'Usuario activado')
@@ -216,12 +229,17 @@ import * as adminUsers from '../../services/adminUserService'
             switchable: false,
             searchable: false,
             formatter: (value, row) => {
+                // Sobre la fila propia se bloquean activar, desactivar y eliminar.
                 const disabled = row.id === currentUserRef.current.id ? ' disabled' : ''
+
+                // Botón para administrar los clientes del usuario (no se bloquea en la fila propia).
+                const clientsButton = `<button class="btn btn-sm btn-outline-primary me-2" data-action="clients" data-id="${row.id}">Clientes</button>`
+
                 const toggle = row.is_active
                 ? `<button class="btn btn-sm btn-outline-secondary me-2" data-action="deactivate" data-id="${row.id}"${disabled}>Desactivar</button>`
                 : `<button class="btn btn-sm btn-outline-secondary me-2" data-action="activate" data-id="${row.id}"${disabled}>Activar</button>`
 
-                return `${toggle}<button class="btn btn-sm btn-outline-danger" data-action="delete" data-id="${row.id}"${disabled}>Eliminar</button>`
+                return `${clientsButton}${toggle}<button class="btn btn-sm btn-outline-danger" data-action="delete" data-id="${row.id}"${disabled}>Eliminar</button>`
             },
             },
         ],
@@ -249,6 +267,7 @@ import * as adminUsers from '../../services/adminUserService'
 
     return (
         <section className="container py-4">
+        {/* Encabezado con el botón para agregar usuarios */}
         <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
             <h2 className="h4 mb-0">Administración de usuarios</h2>
             <button className="btn btn-primary" onClick={() => setShowAdd(true)}>
@@ -256,6 +275,7 @@ import * as adminUsers from '../../services/adminUserService'
             </button>
         </div>
 
+        {/* Error de carga con opción de reintentar */}
         {error && (
             <div className="alert alert-danger d-flex justify-content-between align-items-center">
             <span>{error}</span>
@@ -273,6 +293,15 @@ import * as adminUsers from '../../services/adminUserService'
             onClose={() => setShowAdd(false)}
             onCreated={refreshTable}
         />
+
+        {/* Solo se monta cuando hay un usuario seleccionado. */}
+        {clientsUser && (
+            <UserClientsModal
+            user={clientsUser}
+            onClose={() => setClientsUser(null)}
+            onSaved={() => toast('success', 'Clientes actualizados')}
+            />
+        )}
         </section>
     )
 }
