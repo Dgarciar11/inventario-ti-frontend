@@ -1,23 +1,28 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import $ from '../lib/bootstrapTable'
 import 'bootstrap-table/dist/bootstrap-table.min.js'
-import { equipmentData } from '../data/equipment'
-import {useClientContext} from '../context/ClientContext';
+import { getEquipment } from '../services/equipmentService'
+import { useClientContext } from '../context/ClientContext'
+
+// Lista vacía estable: evita recargar la tabla en cada render.
+const NO_EQUIPMENT = []
 
 function EquipmentTable() {
     const tableRef = useRef(null)
     // Obtiene el cliente seleccionado en la aplicación.
     const { selectedClient, selectedClientId } = useClientContext()
 
-    // Filtra los equipos según el cliente activo.
-    const clientEquipment = useMemo(() => {
-        if (!selectedClientId) return []
+    // Guarda la última respuesta junto con el cliente al que pertenece.
+    const [result, setResult] = useState({ clientId: null, data: NO_EQUIPMENT, error: '' })
 
-        // Compara el identificador almacenado con el seleccionado.
-        return equipmentData.filter(
-            (item) => item.client_id === Number(selectedClientId),
-        )
-    }, [selectedClientId])
+    // Id numérico del cliente activo (null si no hay ninguno).
+    const clientId = selectedClientId ? Number(selectedClientId) : null
+
+    // Valores derivados: no necesitan setState dentro de un effect.
+    const isCurrent = clientId !== null && result.clientId === clientId
+    const loading = clientId !== null && !isCurrent
+    const equipment = isCurrent ? result.data : NO_EQUIPMENT
+    const error = isCurrent ? result.error : ''
 
     // Configura Bootstrap Table al montar el componente.
     useEffect(() => {
@@ -35,13 +40,13 @@ function EquipmentTable() {
             striped: true,
             hover: true,
             columns: [
-                { field: 'code', title: 'Código', sortable: true },
+                { field: 'asset_number', title: 'N.º de activo', sortable: true },
                 { field: 'type', title: 'Tipo', sortable: true },
                 { field: 'brand', title: 'Marca', sortable: true },
                 { field: 'model', title: 'Modelo', sortable: true },
-                { field: 'serial', title: 'Serial', sortable: true },
-                { field: 'status', title: 'Estado', sortable: true },
-                { field: 'responsible', title: 'Responsable', sortable: true },
+                { field: 'serial_number', title: 'Serie', sortable: true },
+                { field: 'status_label', title: 'Estado', sortable: true },
+                { field: 'accessories_count', title: 'Accesorios', sortable: true },
             ],
         })
 
@@ -51,12 +56,37 @@ function EquipmentTable() {
         }
     }, [])
 
-    // Recarga los datos cuando cambia el cliente.
+    // Consulta los equipos al backend cada vez que cambia el cliente activo.
     useEffect(() => {
-        $(tableRef.current).bootstrapTable('load', clientEquipment)
-    }, [clientEquipment])
+        // Sin cliente seleccionado no hay nada que consultar.
+        if (clientId === null) return
 
-    // Renderiza el encabezado y la tabla de equipos.
+        // Evita aplicar la respuesta de un cliente anterior si el usuario cambió rápido.
+        let ignore = false
+
+        getEquipment(clientId)
+            .then((response) => {
+                if (!ignore) {
+                    setResult({ clientId, data: response.data?.data ?? response.data, error: '' })
+                }
+            })
+            .catch(() => {
+                if (!ignore) {
+                    setResult({ clientId, data: NO_EQUIPMENT, error: 'No fue posible cargar los equipos.' })
+                }
+            })
+
+        return () => {
+            ignore = true
+        }
+    }, [clientId])
+
+    // Sincroniza la tabla (sistema externo) con los equipos actuales.
+    useEffect(() => {
+        $(tableRef.current).bootstrapTable('load', equipment)
+    }, [equipment])
+
+    // Renderiza el encabezado, los avisos y la tabla de equipos.
     return (
         <section className="card border-0 shadow-sm">
             <div className="card-header bg-white border-bottom-0 pt-4">
@@ -70,10 +100,17 @@ function EquipmentTable() {
             </div>
 
             <div className="card-body">
-                <table
-                    ref={tableRef}
-                    className="table table-bordered table-hover align-middle"
-                />
+                {/* Avisos de carga y error, fuera del contenedor de la tabla. */}
+                {loading && <div className="text-secondary mb-2">Cargando equipos…</div>}
+                {error && <div className="alert alert-danger py-2">{error}</div>}
+
+                {/* Contenedor exclusivo de la tabla: React no inserta nada junto a ella. */}
+                <div>
+                    <table
+                        ref={tableRef}
+                        className="table table-bordered table-hover align-middle"
+                    />
+                </div>
             </div>
         </section>
     )

@@ -8,7 +8,8 @@ export function getClients() {
 // Consulta los ids de los clientes asignados a un usuario.
 export function getUserClients(userId){
     // Realiza una solicitud GET al endpoint de clientes.
-    return api.get(`/api/users/${userId}/clients`)
+    return api.get(`/api/users/${userId}/clients`);
+    
 }
 
 // Reemplaza los clientes asignados a un usuario por la lista recibida.
