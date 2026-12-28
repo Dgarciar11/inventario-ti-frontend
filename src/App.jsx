@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import EquipmentTable from './components/EquipmentTable'
+import EquipmentTable from "./components/equipment/EquipmentTable"
 import LoginForm from './components/LoginForm'
 import UsersAdminPanel from './components/admin/UsersAdminPanel'
 import AppLayout from './components/layout/AppLayout'

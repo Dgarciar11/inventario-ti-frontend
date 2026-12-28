@@ -7,3 +7,13 @@ export function getEquipment(clientId, filters = {}) {
         params: { ...filters, client_id: clientId },
     })
 }
+
+// Crea un equipo en el cliente activo.
+export function createEquipment(clientId, data) {
+    return api.post('/api/equipment', { ...data, client_id: clientId })
+}
+
+// Edita un equipo del cliente activo (se envían todos los campos del formulario).
+export function updateEquipment(clientId, equipmentId, data) {
+    return api.put(`/api/equipment/${equipmentId}`, { ...data, client_id: clientId })
+}

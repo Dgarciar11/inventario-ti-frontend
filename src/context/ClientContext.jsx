@@ -75,6 +75,7 @@ export function ClientProvider({ children, currentUser }) {
         setSelectedClientId,
         loadingClients,
         clientsError,
+        currentUser,
     }
 
     // Entrega el valor del contexto a los componentes hijos.
