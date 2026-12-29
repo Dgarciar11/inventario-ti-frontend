@@ -1,11 +1,19 @@
 import api from './api'
 
-// Tipos de equipo activos (incluyen la categoría: main o accessory).
-export function getEquipmentTypes() {
-    return api.get('/api/catalogs/equipment-types')
+// Crea listar, crear, editar y activar/desactivar para un catálogo a partir de su ruta.
+function makeCatalogApi(path) {
+    return {
+        list: (filters = {}) => api.get(path, { params: filters }),
+        create: (data) => api.post(path, data),
+        update: (id, data) => api.put(`${path}/${id}`, data),
+        toggle: (id) => api.patch(`${path}/${id}/toggle`),
+    }
 }
 
-// Modelos activos; cada uno trae su marca y su tipo. Admite filtros opcionales.
-export function getEquipmentModels(filters = {}) {
-    return api.get('/api/catalogs/equipment-models', { params: filters })
-}
+export const typesApi = makeCatalogApi('/api/catalogs/equipment-types')
+export const brandsApi = makeCatalogApi('/api/catalogs/brands')
+export const modelsApi = makeCatalogApi('/api/catalogs/equipment-models')
+
+// Atajos que ya usa el formulario de equipos.
+export const getEquipmentTypes = (filters) => typesApi.list(filters)
+export const getEquipmentModels = (filters) => modelsApi.list(filters)

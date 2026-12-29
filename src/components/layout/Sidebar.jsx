@@ -16,7 +16,10 @@ const SECTIONS = [
     {
         title: 'Administración',
         adminOnly: true,
-        items: [{ label: 'Usuarios', icon: 'bi-people', view: 'usuarios' }],
+        items: [{ label: 'Usuarios', icon: 'bi-people', view: 'usuarios' },
+                { label: 'Catálogos', icon: 'bi-tags', view: 'catalogos' },
+        ],
+        
     },
     ]
 

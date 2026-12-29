@@ -5,10 +5,12 @@ import UsersAdminPanel from './components/admin/UsersAdminPanel'
 import AppLayout from './components/layout/AppLayout'
 import { getCurrentUser, logout } from './services/authService'
 import { ClientProvider } from './context/ClientContext'
+import CatalogsAdminPanel from './components/admin/CatalogsAdminPanel'
 
 const VIEW_TITLES = {
   equipos: 'Equipos',
   usuarios: 'Usuarios',
+  catalogos: 'Catálogos',
 }
 
 // Coordina sesión, navegación y contenido principal.
@@ -148,11 +150,10 @@ function App() {
                 </div>
             )}
 
-            {currentView === 'usuarios' ? (
-                <UsersAdminPanel currentUser={user} />
-            ) : (
-                <EquipmentTable />
-            )}
+            {/* Cada vista se muestra según la sección elegida en el menú. */}
+            {currentView === 'usuarios' && <UsersAdminPanel currentUser={user} />}
+            {currentView === 'catalogos' && <CatalogsAdminPanel />}
+            {currentView === 'equipos' && <EquipmentTable />}
         </AppLayout>
     </ClientProvider>
   )
