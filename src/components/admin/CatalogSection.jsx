@@ -1,48 +1,33 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
+import Swal from 'sweetalert2'
 import { getErrorMessage } from '../../utils/errors'
 import { confirmAction, toast } from '../../utils/alerts'
-import Swal from 'sweetalert2'
 import CatalogTable from './CatalogTable'
 import CatalogFormModal from './CatalogFormModal'
 import { CATALOGS } from './catalogConfig'
 
-// Lista vacía estable para el estado inicial.
-const NO_ROWS = []
 
-// Gestiona un catálogo: carga, filtro de inactivos, crear, editar y activar/desactivar.
-export default function CatalogSection({ catalogKey }) {
+// Dirección base de la API.
+const API_URL = import.meta.env.VITE_API_URL
+
+// Gestiona un catálogo: tabla por URL, crear, editar y activar/desactivar.
+export default function CatalogSection({ catalogKey, canDeactivate }) {
     const config = CATALOGS[catalogKey]
 
-    const [state, setState] = useState({ loading: true, data: NO_ROWS, error: '' })
-    // Cambiar este número fuerza una nueva consulta (por ejemplo, tras guardar).
-    const [reloadKey, setReloadKey] = useState(0)
+    // Las columnas se memorizan: si cambiaran en cada render, la tabla se recrearía.
+    const columns = useMemo(() => config.columns(canDeactivate), [config, canDeactivate])
     const [showInactive, setShowInactive] = useState(true)
+    const [error, setError] = useState('')
     // null = modal cerrado; { item: null } = nuevo; { item } = edición.
     const [modal, setModal] = useState(null)
+    // La tabla deja aquí su función para recargar los datos.
+    const refreshRef = useRef(null)
 
-    // Carga todo el catálogo, incluidos los inactivos (el admin los necesita ver).
-    useEffect(() => {
-        // Evita aplicar una respuesta si el componente ya se desmontó.
-        let ignore = false
+    // El interruptor cambia la URL: la tabla se recrea y muestra su cargador.
+    const url = `${API_URL}${config.api.url}?include_inactive=${showInactive ? 1 : 0}`
 
-        config.api.list({ include_inactive: 1 })
-            .then((response) => {
-                if (!ignore) setState({ loading: false, data: response.data.data, error: '' })
-            })
-            .catch((error) => {
-                if (!ignore) setState({ loading: false, data: NO_ROWS, error: getErrorMessage(error) })
-            })
-
-        return () => {
-            ignore = true
-        }
-    }, [config, reloadKey])
-
-    // Filas visibles según el interruptor; se memoriza para no recargar la tabla en cada render.
-    const rows = useMemo(
-        () => (showInactive ? state.data : state.data.filter((row) => row.is_active)),
-        [state.data, showInactive],
-    )
+    // Vuelve a consultar la tabla; con silent: false muestra el indicador de carga.
+    const refresh = (options) => refreshRef.current?.(options)
 
     // Activa o desactiva una opción; al desactivar pide confirmación.
     async function handleToggle(row) {
@@ -58,9 +43,9 @@ export default function CatalogSection({ catalogKey }) {
         try {
             await config.api.toggle(row.id)
             toast('success', 'Estado actualizado')
-            setReloadKey((key) => key + 1)
-        } catch (error) {
-            Swal.fire({ icon: 'error', title: 'No se pudo completar', text: getErrorMessage(error) })
+            refresh()
+        } catch (e) {
+            Swal.fire({ icon: 'error', title: 'No se pudo completar', text: getErrorMessage(e) })
         }
     }
 
@@ -92,12 +77,25 @@ export default function CatalogSection({ catalogKey }) {
                 </button>
             </div>
 
-            {state.loading && <p className="text-secondary" role="status">Cargando...</p>}
-            {state.error && <div className="alert alert-danger" role="alert">{state.error}</div>}
+            {/* Error de carga con opción de reintentar */}
+            {error && (
+                <div className="alert alert-danger d-flex justify-content-between align-items-center" role="alert">
+                    <span>{error}</span>
+                    <button className="btn btn-sm btn-outline-danger" onClick={() => refresh({ silent: false })}>
+                        Reintentar
+                    </button>
+                </div>
+            )}
 
-            <CatalogTable rows={rows} columns={config.columns} onAction={handleAction} />
+            <CatalogTable
+                url={url}
+                columns={columns}
+                refreshRef={refreshRef}
+                onAction={handleAction}
+                onError={setError}
+            />
 
-            {/* Modal de creación o edición; al guardar se vuelve a consultar la lista. */}
+            {/* Modal de creación o edición; al guardar se vuelve a consultar la tabla. */}
             {modal && (
                 <CatalogFormModal
                     catalogKey={catalogKey}
@@ -105,7 +103,7 @@ export default function CatalogSection({ catalogKey }) {
                     onClose={() => setModal(null)}
                     onSaved={() => {
                         toast('success', 'Cambios guardados')
-                        setReloadKey((key) => key + 1)
+                        refresh()
                     }}
                 />
             )}

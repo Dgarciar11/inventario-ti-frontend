@@ -5,8 +5,11 @@ import { CATALOGS } from './catalogConfig'
 const TABS = Object.keys(CATALOGS)
 
 // Pantalla de administración de tipos, marcas y modelos.
-export default function CatalogsAdminPanel() {
+export default function CatalogsAdminPanel({ currentUser }) {
     const [tab, setTab] = useState(TABS[0])
+
+    // Solo el administrador puede desactivar opciones del catálogo.
+    const canDeactivate = currentUser.rol === 'admin'
 
     return (
         <section className="container py-4">
@@ -34,7 +37,7 @@ export default function CatalogsAdminPanel() {
             </ul>
 
             {/* El key reinicia carga y modal al cambiar de pestaña. */}
-            <CatalogSection key={tab} catalogKey={tab} />
+            <CatalogSection key={tab} catalogKey={tab} canDeactivate={canDeactivate} />
         </section>
     )
 }

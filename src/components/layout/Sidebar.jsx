@@ -15,11 +15,13 @@ const SECTIONS = [
     },
     {
         title: 'Administración',
-        adminOnly: true,
-        items: [{ label: 'Usuarios', icon: 'bi-people', view: 'usuarios' },
-                { label: 'Catálogos', icon: 'bi-tags', view: 'catalogos' },
-        ],
-        
+        roles: ['admin'],
+        items: [{ label: 'Usuarios', icon: 'bi-people', view: 'usuarios' }],
+    },
+    {
+        title: 'Configuración',
+        roles: ['admin', 'tecnico'],
+        items: [{ label: 'Catálogos', icon: 'bi-tags', view: 'catalogos' }],
     },
     ]
 
@@ -49,8 +51,8 @@ export default function Sidebar({ user, activeView, onNavigate, onClose }) {
                 </div>
             </div>
 
-            {/* Filtra secciones administrativas y dibuja el menú. */}
-            {SECTIONS.filter((s) => !s.adminOnly || user.rol === 'admin').map((section) => (
+            {/* Muestra solo las secciones permitidas para el rol del usuario. */}
+            {SECTIONS.filter((s) => !s.roles || s.roles.includes(user.rol)).map((section) => (
                 <nav key={section.title} className="app-nav">
                 <span className="app-nav__title">{section.title}</span>
 

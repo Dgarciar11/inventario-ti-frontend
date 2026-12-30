@@ -129,9 +129,15 @@ function App() {
     return <LoginForm onLogin={handleLogin} />
   }
 
-  // Solo los administradores ven la sección de usuarios.
+  // Qué vistas puede abrir cada rol.
   const isAdmin = user.rol === 'admin'
-  const currentView = isAdmin ? activeView : 'equipos'
+  const canManageCatalogs = isAdmin || user.rol === 'tecnico'
+  const allowedViews = {
+    equipos: true,
+    usuarios: isAdmin,
+    catalogos: canManageCatalogs,
+  }
+  const currentView = allowedViews[activeView] ? activeView : 'equipos'
 
   // Con sesión activa, mostramos el layout con sidebar y barra superior.
   return (
@@ -152,7 +158,7 @@ function App() {
 
             {/* Cada vista se muestra según la sección elegida en el menú. */}
             {currentView === 'usuarios' && <UsersAdminPanel currentUser={user} />}
-            {currentView === 'catalogos' && <CatalogsAdminPanel />}
+            {currentView === 'catalogos' && <CatalogsAdminPanel currentUser={user} />}
             {currentView === 'equipos' && <EquipmentTable />}
         </AppLayout>
     </ClientProvider>

@@ -3,6 +3,8 @@ import api from './api'
 // Crea listar, crear, editar y activar/desactivar para un catálogo a partir de su ruta.
 function makeCatalogApi(path) {
     return {
+        // Ruta del catálogo, para que Bootstrap Table la consulte directamente.
+        url: path,
         list: (filters = {}) => api.get(path, { params: filters }),
         create: (data) => api.post(path, data),
         update: (id, data) => api.put(`${path}/${id}`, data),

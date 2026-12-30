@@ -29,16 +29,23 @@ const statusColumn = {
 }
 
 // Botones de cada fila; el clic se captura con delegación en CatalogTable.
-const actionsColumn = {
+// Solo quien puede desactivar ve ese botón; reactivar lo ve cualquiera con acceso.
+const actionsColumn = (canDeactivate) => ({
     field: 'actions',
     title: 'Acciones',
     align: 'right',
     switchable: false,
     searchable: false,
-    formatter: (_value, row) =>
-        `<button type="button" class="btn btn-sm btn-outline-primary me-2" data-action="edit" data-id="${row.id}">Editar</button>` +
-        `<button type="button" class="btn btn-sm btn-outline-secondary" data-action="toggle" data-id="${row.id}">${row.is_active ? 'Desactivar' : 'Activar'}</button>`,
-}
+    formatter: (_value, row) => {
+        const edit = `<button type="button" class="btn btn-sm btn-outline-primary me-2" data-action="edit" data-id="${row.id}">Editar</button>`
+        const activate = `<button type="button" class="btn btn-sm btn-outline-secondary" data-action="toggle" data-id="${row.id}">Activar</button>`
+        const deactivate = `<button type="button" class="btn btn-sm btn-outline-secondary" data-action="toggle" data-id="${row.id}">Desactivar</button>`
+
+        if (!row.is_active) return edit + activate
+
+        return canDeactivate ? edit + deactivate : edit
+    },
+})
 
 // Un catálogo por pestaña: etiqueta, nombre singular, servicio y columnas.
 export const CATALOGS = {
@@ -46,7 +53,7 @@ export const CATALOGS = {
         label: 'Tipos',
         singular: 'tipo de equipo',
         api: typesApi,
-        columns: [
+        columns: (canDeactivate) => [
             textColumn('name', 'Nombre'),
             {
                 field: 'category',
@@ -55,25 +62,25 @@ export const CATALOGS = {
                 formatter: (value) => CATEGORY_LABELS[value] ?? escapeHtml(value),
             },
             statusColumn,
-            actionsColumn,
+            actionsColumn(canDeactivate),
         ],
     },
     brands: {
         label: 'Marcas',
         singular: 'marca',
         api: brandsApi,
-        columns: [textColumn('name', 'Nombre'), statusColumn, actionsColumn],
+        columns: (canDeactivate) => [textColumn('name', 'Nombre'), statusColumn, actionsColumn(canDeactivate)],
     },
     models: {
         label: 'Modelos',
         singular: 'modelo',
         api: modelsApi,
-        columns: [
+                columns: (canDeactivate) => [
             textColumn('name', 'Modelo'),
             textColumn('brand', 'Marca'),
             textColumn('equipment_type', 'Tipo'),
             statusColumn,
-            actionsColumn,
+            actionsColumn(canDeactivate),
         ],
     },
 }
