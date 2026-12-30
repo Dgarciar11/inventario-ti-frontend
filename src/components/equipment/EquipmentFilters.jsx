@@ -1,4 +1,5 @@
 import { STATUS_OPTIONS } from './equipmentStatus'
+import { CATEGORY_OPTIONS } from './equipmentCategory'
 
 // Barra de búsqueda y filtros; no guarda estado, lo recibe del componente padre.
 export default function EquipmentFilters({ filters, onChange, onClear, types, brands, shown, total }) {
@@ -10,7 +11,7 @@ export default function EquipmentFilters({ filters, onChange, onClear, types, br
             <div className="card-body">
                 <div className="row g-2">
                     {/* Búsqueda por activo, marca, modelo o serie */}
-                    <div className="col-12 col-lg-5">
+                    <div className="col-12 col-lg-4">
                         <input
                             type="search"
                             className="form-control"
@@ -21,8 +22,22 @@ export default function EquipmentFilters({ filters, onChange, onClear, types, br
                         />
                     </div>
 
-                    {/* Filtros por tipo, marca y estado */}
-                    <div className="col-12 col-sm-4 col-lg-2">
+                    {/* Filtros por categoría, tipo, marca y estado */}
+                    <div className="col-6 col-lg-2">
+                        <select
+                            className="form-select"
+                            aria-label="Filtrar por categoría"
+                            value={filters.category}
+                            onChange={(event) => onChange('category', event.target.value)}
+                        >
+                            <option value="">Todas las categorías</option>
+                            {CATEGORY_OPTIONS.map((category) => (
+                                <option key={category.value} value={category.value}>{category.label}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="col-6 col-lg-2">
                         <select
                             className="form-select"
                             aria-label="Filtrar por tipo"
@@ -36,7 +51,7 @@ export default function EquipmentFilters({ filters, onChange, onClear, types, br
                         </select>
                     </div>
 
-                    <div className="col-12 col-sm-4 col-lg-2">
+                    <div className="col-6 col-lg-2">
                         <select
                             className="form-select"
                             aria-label="Filtrar por marca"
@@ -50,7 +65,7 @@ export default function EquipmentFilters({ filters, onChange, onClear, types, br
                         </select>
                     </div>
 
-                    <div className="col-12 col-sm-4 col-lg-3">
+                    <div className="col-6 col-lg-2">
                         <select
                             className="form-select"
                             aria-label="Filtrar por estado"

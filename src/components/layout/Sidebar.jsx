@@ -5,7 +5,6 @@ const SECTIONS = [
         items: [
         { label: 'Inicio', icon: 'bi-grid' },
         { label: 'Equipos', icon: 'bi-display', view: 'equipos' },
-        { label: 'Accesorios', icon: 'bi-keyboard' },
         { label: 'Asignaciones', icon: 'bi-person' },
         { label: 'Ubicaciones', icon: 'bi-geo-alt' },
         { label: 'Movimientos', icon: 'bi-arrow-left-right' },

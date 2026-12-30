@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { STATUS_BADGE } from './equipmentStatus'
+import { CATEGORY_BADGE, CATEGORY_LABEL } from './equipmentCategory'
 
 // Cuántas tarjetas se muestran por página (dos filas de tres).
 const PAGE_SIZE = 6
@@ -55,7 +56,12 @@ export default function EquipmentCards({ equipment, canEdit, onEdit }) {
                                             </span>
                                             <div>
                                                 <div className="fw-semibold">{item.asset_number}</div>
-                                                <div className="small text-secondary">{item.type}</div>
+                                                <div className="small text-secondary d-flex align-items-center gap-1">
+                                                    {item.type}
+                                                    <span className={`badge ${CATEGORY_BADGE[item.category] ?? 'bg-light text-body'}`}>
+                                                        {CATEGORY_LABEL[item.category] ?? item.category}
+                                                    </span>
+                                                </div>
                                             </div>
                                         </div>
                                         <span className={`badge ${STATUS_BADGE[item.status] ?? 'bg-light text-body'}`}>
@@ -71,10 +77,14 @@ export default function EquipmentCards({ equipment, canEdit, onEdit }) {
 
                                     {/* Relación con accesorios y fechas */}
                                     <ul className="list-unstyled small text-secondary mb-0">
-                                        {item.parent_asset_number && (
-                                            <li>Conectado a: {item.parent_asset_number}</li>
+                                        {item.category === 'accessory' && (
+                                            <li>
+                                                {item.parent_asset_number
+                                                    ? `Conectado a: ${item.parent_asset_number}`
+                                                    : 'En stock (sin conectar)'}
+                                            </li>
                                         )}
-                                        {item.accessories_count > 0 && (
+                                        {item.category === 'main' && item.accessories_count > 0 && (
                                             <li>Accesorios: {item.accessories_count}</li>
                                         )}
                                         {purchase && <li>Compra: {purchase}</li>}

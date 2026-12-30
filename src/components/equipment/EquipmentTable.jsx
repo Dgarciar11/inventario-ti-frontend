@@ -9,7 +9,7 @@ import EquipmentTableView from './EquipmentTableView'
 
 // Lista vacía estable y filtros iniciales.
 const NO_EQUIPMENT = []
-const EMPTY_FILTERS = { q: '', typeId: '', brandId: '', status: '' }
+const EMPTY_FILTERS = { q: '', typeId: '', brandId: '', status: '', category: '' }
 
 // Recupera la última vista elegida (tarjetas por defecto).
 const readSavedView = () => localStorage.getItem('equipmentView') ?? 'cards'
@@ -73,6 +73,7 @@ function EquipmentWorkspace({ client, clientId, canEdit }) {
             if (filters.typeId && String(item.equipment_type_id) !== filters.typeId) return false
             if (filters.brandId && String(item.brand_id) !== filters.brandId) return false
             if (filters.status && item.status !== filters.status) return false
+                        if (filters.category && item.category !== filters.category) return false
             if (!text) return true
 
             return [item.asset_number, item.brand, item.model, item.type, item.serial_number]
@@ -153,7 +154,9 @@ function EquipmentWorkspace({ client, clientId, canEdit }) {
                 </div>
 
                 <div className="card-body">
-                    {state.loading && <div className="text-secondary">Cargando equipos…</div>}
+                    {state.loading && view === 'cards' && (
+                        <div className="text-secondary">Cargando equipos…</div>
+                    )}
                     {state.error && <div className="alert alert-danger py-2">{state.error}</div>}
 
                     {!state.loading && view === 'cards' && (
@@ -166,9 +169,11 @@ function EquipmentWorkspace({ client, clientId, canEdit }) {
                         />
                     )}
 
-                    {!state.loading && view === 'table' && (
+                    {/* La tabla siempre se monta: así muestra su cargador mientras llegan los datos. */}
+                    {view === 'table' && (
                         <EquipmentTableView
                             rows={filtered}
+                            loading={state.loading}
                             canEdit={canEdit}
                             onEdit={(item) => setModal({ equipment: item })}
                         />
